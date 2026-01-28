@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroQuest Airlines - Airline Reservation System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html[data-theme="dark"] { filter: invert(1) hue-rotate(180deg); }
+        html[data-theme="dark"] img,
+        html[data-theme="dark"] video,
+        html[data-theme="dark"] .logo-icon svg { filter: invert(1) hue-rotate(180deg); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <button class="logo" onclick="navigateTo('home')">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>AeroQuest Airlines</h1>
+                        <p class="tagline">Fly Beyond</p>
+                    </div>
+                </button>
+
+                <nav class="desktop-nav">
+                    <button onclick="navigateTo('home')" class="nav-link active" data-page="home">Home</button>
+                    <button onclick="goToBooking()" class="nav-link">Book</button>
+                    <a href="manage-booking.html" class="nav-link">Manage Booking</a>
+                    <button onclick="navigateTo('destinations')" class="nav-link" data-page="destinations">Destinations</button>
+                    <a href="#about" class="nav-link">About Us</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="dropdown">
+                        <button class="language-selector">
+                            <i class="fas fa-globe"></i>
+                            <span>EN</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <button>English</button>
+                            <button>French</button>
+                            <button>Spanish</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i>
+                        Dark Mode
+                    </button>
+                    <button id="adminHeaderLink" class="btn btn-outline" style="display:none;" onclick="navigateTo('admin')">
+                        <i class="fas fa-cog"></i>
+                        Admin
+                    </button>
+                    <a id="loginLink" href="login.html" class="btn btn-outline">
+                        <i class="fas fa-user"></i>
+                        Login / Register
+                    </a>
+                    <button id="logoutBtn" class="btn btn-outline" style="display:none;" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <button onclick="navigateTo('home'); toggleMobileMenu()">Home</button>
+                <a href="#" onclick="goToBooking()">Book</a>
+                <button onclick="navigateTo('manage'); toggleMobileMenu()">Manage Booking</button>
+                <button onclick="navigateTo('destinations'); toggleMobileMenu()">Destinations</button>
+                <a href="#about" onclick="toggleMobileMenu()">About Us</a>
+                <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+                <a href="login.html" class="btn btn-outline">
+                    <i class="fas fa-user"></i>
+                    Login / Register
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-bg"></div>
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2>Fly Beyond with Comfort and Style</h2>
+                        <p>Experience world-class service and unbeatable prices to destinations worldwide</p>
+                    </div>
+                    
+                    <!-- Flight Search Box -->
+                    <div class="search-box">
+                        <div class="tabs">
+                            <button class="tab-btn active" data-trip="round-trip" onclick="selectTripType('round-trip')">Round Trip</button>
+                            <button class="tab-btn" data-trip="one-way" onclick="selectTripType('one-way')">One Way</button>
+                            <button class="tab-btn" data-trip="multi-city" onclick="selectTripType('multi-city')">Multi-City</button>
+                        </div>
+
+                        <form class="search-form" onsubmit="searchFlights(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>From</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <input type="text" value="Lusaka (LUN)" placeholder="Departure city">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>To</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-plane"></i>
+                                        <input type="text" value="Dubai (DXB)" placeholder="Arrival city">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Departure</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" value="2025-11-15">
+                                    </div>
+                                </div>
+                                <div class="form-group" id="returnDateGroup">
+                                    <label>Return</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" value="2025-11-22">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row-small">
+                                <div class="form-group">
+                                    <label>Passengers</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-users"></i>
+                                        <select>
+                                            <option>1 Passenger</option>
+                                            <option>2 Passengers</option>
+                                            <option>3 Passengers</option>
+                                            <option>4 Passengers</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Class</label>
+                                    <select>
+                                        <option>Economy</option>
+                                        <option>Premium Economy</option>
+                                        <option>Business Class</option>
+                                        <option>First Class</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">Search Flights</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Destinations -->
+            <section class="section bg-gray">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Popular Destinations</h2>
+                        <p>Discover our most sought-after routes with exclusive deals and comfortable flights</p>
+                    </div>
+                    <div class="destinations-grid" id="featuredDestinations"></div>
+                    <div class="text-center">
+                        <button class="btn btn-outline" onclick="navigateTo('destinations')">View All Destinations</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Offers & Promotions -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Special Offers & Promotions</h2>
+                        <p>Don't miss out on our exclusive deals and save big on your next journey</p>
+                    </div>
+                    <div class="offers-grid" id="offersGrid"></div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="section about-section" id="about">
+                <div class="container">
+                    <div class="about-content">
+                        <div class="about-text">
+                            <h2>About AeroQuest Airlines</h2>
+                            <p>AeroQuest is committed to providing safe, comfortable, and reliable air travel worldwide. With over 7 years of excellence in aviation, we continue to set the standard for quality service and customer satisfaction.</p>
+                            <p>Our modern fleet, experienced crew, and dedication to innovation ensure that every journey with us is memorable. From business travelers to families on vacation, we tailor our services to meet your needs.</p>
+                            <button class="btn btn-secondary">Read More About Us</button>
+                        </div>
+                        <div class="about-highlights">
+                            <div class="highlight-card">
+                                <div class="highlight-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3>Safety & Comfort</h3>
+                                <p>Your safety is our top priority with modern aircraft and trained staff</p>
+                            </div>
+                            <div class="highlight-card">
+                                <div class="highlight-icon">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <h3>Global Network</h3>
+                                <p>Connecting you to 150+ destinations across 6 continents</p>
+                            </div>
+                            <div class="highlight-card">
+                                <div class="highlight-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h3>Professional Service</h3>
+                                <p>Award-winning service from booking to arrival</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customer Services -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Customer Services</h2>
+                        <p>Quick access to all the services you need for a smooth journey</p>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <h3>Manage Booking</h3>
+                            <p>View, modify or cancel your reservations</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>Online Check-in</h3>
+                            <p>Check in online 24 hours before departure</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <h3>Flight Status</h3>
+                            <p>Track your flight in real-time</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-suitcase"></i>
+                            </div>
+                            <h3>Baggage Info</h3>
+                            <p>Learn about baggage allowances and fees</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="section bg-gray">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>What Our Passengers Say</h2>
+                        <p>Read reviews from thousands of satisfied travelers around the world</p>
+                    </div>
+                    <div class="testimonials-grid" id="testimonialsGrid"></div>
+                    <div class="text-center">
+                        <div class="rating-badge">
+                            <i class="fas fa-star"></i>
+                            <span>4.8/5 Average Rating from 12,450+ reviews</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter -->
+            <section class="newsletter-section">
+                <div class="container">
+                    <div class="newsletter-content">
+                        <div class="newsletter-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h2>Stay Updated with Our Latest Offers</h2>
+                        <p>Subscribe to our newsletter and be the first to know about exclusive deals, new routes, and special promotions.</p>
+                        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                            <input type="email" placeholder="Enter your email address" required>
+                            <button type="submit" class="btn btn-secondary">Subscribe</button>
+                        </form>
+                        <p class="privacy-notice">We respect your privacy. Your data is protected and will never be shared.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Booking Page -->
+        <div id="bookingPage" class="page">
+            <div class="container page-container">
+                <button class="btn-back" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+                <h1 class="page-title">Book Your Flight</h1>
+
+                <!-- Search Form (similar to hero but compact) -->
+                <div class="card">
+                    <form class="booking-search-form" onsubmit="performFlightSearch(event)">
+                        <div class="tabs">
+                            <button type="button" class="tab-btn active" data-trip="round-trip" onclick="selectBookingTripType('round-trip')">Round Trip</button>
+                            <button type="button" class="tab-btn" data-trip="one-way" onclick="selectBookingTripType('one-way')">One Way</button>
+                            <button type="button" class="tab-btn" data-trip="multi-city" onclick="selectBookingTripType('multi-city')">Multi-City</button>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>From</label>
+                                <input type="text" value="Lusaka (LUN)">
+                            </div>
+                            <div class="form-group">
+                                <label>To</label>
+                                <input type="text" value="Dubai (DXB)">
+                            </div>
+                            <div class="form-group">
+                                <label>Departure</label>
+                                <input type="date" value="2025-11-15">
+                            </div>
+                            <div class="form-group" id="bookingReturnDate">
+                                <label>Return</label>
+                                <input type="date" value="2025-11-22">
+                            </div>
+                            <div class="form-group">
+                                <label>Passengers</label>
+                                <select>
+                                    <option>1 Passenger</option>
+                                    <option>2 Passengers</option>
+                                    <option>3 Passengers</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Class</label>
+                                <select>
+                                    <option>Economy</option>
+                                    <option>Business</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Search Flights</button>
+                    </form>
+                </div>
+
+                <!-- Flight Results -->
+                <div id="flightResults" style="display: none;">
+                    <h2>Available Flights</h2>
+                    <div id="flightsList"></div>
+                </div>
+
+                <!-- Booking Form -->
+                <div id="bookingForm" class="card" style="display: none;">
+                    <h2>Passenger Details</h2>
+                    <p class="text-muted">Please fill in the details for all passengers</p>
+                    <form class="passenger-form" onsubmit="submitBooking(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>First Name *</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name *</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth *</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Passport Number *</label>
+                                <input type="text" required>
+                            </div>
+                        </div>
+
+                        <div class="booking-summary">
+                            <h3>Booking Summary</h3>
+                            <div id="summaryDetails"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" onclick="cancelBooking()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Proceed to Payment</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Destinations Page -->
+        <div id="destinationsPage" class="page">
+            <div class="container page-container">
+                <button class="btn-back" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+                <h1 class="page-title">Explore Our Destinations</h1>
+                <p class="page-subtitle">Discover amazing places around the world with SkyWings</p>
+
+                <div class="search-filter">
+                    <div class="search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="destinationSearch" placeholder="Search destinations..." oninput="filterDestinations()">
+                    </div>
+
+                    <div class="tabs continent-tabs">
+                        <button class="tab-btn active" data-continent="all" onclick="filterByContinent('all')">All Destinations</button>
+                        <button class="tab-btn" data-continent="africa" onclick="filterByContinent('africa')">Africa</button>
+                        <button class="tab-btn" data-continent="asia" onclick="filterByContinent('asia')">Asia</button>
+                        <button class="tab-btn" data-continent="europe" onclick="filterByContinent('europe')">Europe</button>
+                        <button class="tab-btn" data-continent="americas" onclick="filterByContinent('americas')">Americas</button>
+                        <button class="tab-btn" data-continent="oceania" onclick="filterByContinent('oceania')">Oceania</button>
+                    </div>
+                </div>
+
+                <div id="popularDestinationsSection">
+                    <div class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        <h2>Most Popular</h2>
+                    </div>
+                    <div class="destinations-grid" id="popularDestinationsGrid"></div>
+                </div>
+
+                <div>
+                    <h2 id="destinationsTitle">All Destinations</h2>
+                    <div class="destinations-grid" id="allDestinationsGrid"></div>
+                    <div id="noResults" style="display: none;" class="no-results">
+                        <p>No destinations found matching your criteria.</p>
+                        <button class="btn btn-outline" onclick="clearFilters()">Clear Filters</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Page -->
+        <div id="adminPage" class="page">
+            <div class="container page-container">
+                <button class="btn-back" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+                <h1 class="page-title">Admin Panel</h1>
+                <p class="page-subtitle">Operate and monitor AeroQuest systems</p>
+
+                <!-- Admin Tabs -->
+                <div class="tabs" id="adminTabs">
+                    <button class="tab-btn active" data-admin-tab="dashboard" onclick="showAdminTab('dashboard')">Dashboard</button>
+                    <button class="tab-btn" data-admin-tab="flights" onclick="showAdminTab('flights')">Flights</button>
+                    <button class="tab-btn" data-admin-tab="bookings" onclick="showAdminTab('bookings')">Bookings</button>
+                    <button class="tab-btn" data-admin-tab="aircraft" onclick="showAdminTab('aircraft')">Aircraft</button>
+                    <button class="tab-btn" data-admin-tab="fares" onclick="showAdminTab('fares')">Fares</button>
+                    <button class="tab-btn" data-admin-tab="staff" onclick="showAdminTab('staff')">Staff</button>
+                    <button class="tab-btn" data-admin-tab="reports" onclick="showAdminTab('reports')">Reports</button>
+                    <button class="tab-btn" data-admin-tab="settings" onclick="showAdminTab('settings')">Settings</button>
+                    <button class="tab-btn" data-admin-tab="activity" onclick="showAdminTab('activity')">Activity</button>
+                </div>
+
+                <!-- Dashboard -->
+                <div id="adminDashboard" class="card admin-section" style="display:block;">
+                    <div class="section-header">
+                        <h2>Overview</h2>
+                        <p>Key metrics and today’s activity</p>
+                    </div>
+                    <div id="adminDashboardMetrics" class="metrics-grid"></div>
+                    <div style="margin-top:1rem;">
+                        <h3>Recent Activity</h3>
+                        <div id="adminDashboardActivity"></div>
+                    </div>
+                </div>
+
+                <!-- Flights Management -->
+                <div id="adminFlights" class="card admin-section" style="display:none;">
+                    <div class="section-header">
+                        <h2>Flights</h2>
+                        <p>Add, edit, delete flights; update schedules and prices</p>
+                    </div>
+                    <form id="adminFlightForm" onsubmit="saveFlight(event)" class="form-grid">
+                        <div class="form-group"><label>Flight Number</label><input id="af_flightNumber" required></div>
+                        <div class="form-group"><label>From (IATA)</label><input id="af_from" required></div>
+                        <div class="form-group"><label>To (IATA)</label><input id="af_to" required></div>
+                        <div class="form-group"><label>Departure Time</label><input id="af_departure" required></div>
+                        <div class="form-group"><label>Arrival Time</label><input id="af_arrival" required></div>
+                        <div class="form-group"><label>Class</label><select id="af_class"><option>Economy</option><option>Business</option></select></div>
+                        <div class="form-group"><label>Base Price ($)</label><input id="af_price" type="number" min="0" required></div>
+                        <div class="form-group"><label>Aircraft Model</label><input id="af_aircraft" placeholder="e.g., A320"></div>
+                        <input type="hidden" id="af_id">
+                        <div class="form-actions"><button type="submit" class="btn btn-primary">Save Flight</button><button type="button" class="btn btn-outline" onclick="resetFlightForm()">Clear</button></div>
+                    </form>
+                    <div id="adminFlightsList" style="margin-top:1rem;"></div>
+                </div>
+
+                <!-- Bookings Management -->
+                <div id="adminBookings" class="card admin-section" style="display:none;">
+                    <div class="section-header">
+                        <h2>Bookings</h2>
+                        <p>View all reservations, search, and update status</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Search by PNR</label><input type="text" id="adminSearchRef" placeholder="e.g., SW12345678" oninput="renderAdminBookings()"></div>
+                        <div class="form-group"><label>Search by Name</label><input type="text" id="adminSearchName" placeholder="e.g., Johnson" oninput="renderAdminBookings()"></div>
+                    </div>
+                    <div id="adminBookingsList"></div>
+                </div>
+
+                <!-- Aircraft Management -->
+                <div id="adminAircraft" class="card admin-section" style="display:none;">
+                    <div class="section-header">
+                        <h2>Aircraft</h2>
+                        <p>Configure aircraft models and seat layouts</p>
+                    </div>
+                    <form id="adminAircraftForm" onsubmit="saveAircraft(event)" class="form-grid">
+                        <div class="form-group"><label>Model</label><input id="aa_model" required></div>
+                        <div class="form-group"><label>Code</label><input id="aa_code" required></div>
+                        <div class="form-group"><label>Rows (Economy)</label><input id="aa_rows_e" type="number" min="1" required></div>
+                        <div class="form-group"><label>Cols (Economy)</label><input id="aa_cols_e" type="number" min="1" required></div>
+                        <div class="form-group"><label>Rows (Business)</label><input id="aa_rows_b" type="number" min="0" required></div>
+                        <div class="form-group"><label>Cols (Business)</label><input id="aa_cols_b" type="number" min="0" required></div>
+                        <input type="hidden" id="aa_id">
+                        <div class="form-actions"><button type="submit" class="btn btn-primary">Save Aircraft</button><button type="button" class="btn btn-outline" onclick="resetAircraftForm()">Clear</button></div>
+                    </form>
+                    <div id="adminAircraftList" style="margin-top:1rem;"></div>
+                    <div style="margin-top:1rem;">
+                        <h3>Seat Map Preview</h3>
+                        <div id="adminSeatMapPreview" class="seat-map-preview"></div>
+                    </div>
+                </div>
+
+                <!-- Fares & Pricing -->
+                <div id="adminFares" class="card admin-section" style="display:none;">
+                    <div class="section-header">
+                        <h2>Fares & Promotions</h2>
+                        <p>Adjust class fares and set promotions</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Flight Number</label><input id="fp_flightNumber" placeholder="SW 1234"></div>
+                        <div class="form-group"><label>Economy Base Fare</label><input id="fp_economy" type="number" min="0"></div>
+                        <div class="form-group"><label>Business Base Fare</label><input id="fp_business" type="number" min="0"></div>
+                        <div class="form-group"><label>Promotion (%)</label><input id="fp_promo" type="number" min="0" max="100" placeholder="0-100"></div>
+                    </div>
+                    <div class="form-actions"><button class="btn btn-primary" onclick="applyFareControl()">Apply</button></div>
+                    <div id="adminFaresList" style="margin-top:1rem;"></div>
+                </div>
+
+                <!-- Staff Management -->
+                <div id="adminStaff" class="card admin-section" style="display:none;">
+                    <div class="section-header">
+                        <h2>Staff Accounts</h2>
+                        <p>Create and manage admin/ticketing officer accounts</p>
+                    </div>
+                    <form id="adminStaffForm" onsubmit="saveStaff(event)" class="form-grid">
+                        <div class="form-group"><label>Name</label><input id="st_name" required></div>
+                        <div class="form-group"><label>Email</label><input id="st_email" type="email" required></div>
+                        <div class="form-group"><label>Role</label><select id="st_role"><option>admin</option><option>officer</option></select></div>
+                        <input type="hidden" id="st_id">
+                        <div class="form-actions"><button type="submit" class="btn btn-primary">Save Staff</button><button type="button" class="btn btn-outline" onclick="resetStaffForm()">Clear</button></div>
+                    </form>
+                    <div id="adminStaffList" style="margin-top:1rem;"></div>
+                </div>
+
+                <!-- Reports -->
+                <div id="adminReports" class="card admin-section" style="display:none;">
+                    <div class="section-header">
+                        <h2>Reports</h2>
+                        <p>Generate schedules, booking summaries, and revenue simulations</p>
+                    </div>
+                    <div class="form-actions"><button class="btn btn-primary" onclick="renderAdminReports()">Generate Reports</button></div>
+                    <div id="adminReportsContent" style="margin-top:1rem;"></div>
+                </div>
+
+                <!-- Settings -->
+                <div id="adminSettings" class="card admin-section" style="display:none;">
+                    <div class="section-header">
+                        <h2>System Settings</h2>
+                        <p>Branding, policies and basic configurations</p>
+                    </div>
+                    <form id="adminSettingsForm" onsubmit="saveSettings(event)">
+                        <div class="form-group"><label>Brand Name</label><input id="set_brand" placeholder="AeroQuest Airlines"></div>
+                        <div class="form-group"><label>Tagline</label><input id="set_tagline" placeholder="Fly Beyond"></div>
+                        <div class="form-group"><label>Policies</label><textarea id="set_policies" rows="4" placeholder="Enter policy notes..."></textarea></div>
+                        <div class="form-actions"><button type="submit" class="btn btn-primary">Save Settings</button></div>
+                    </form>
+                </div>
+
+                <!-- Activity -->
+                <div id="adminActivity" class="card admin-section" style="display:none;">
+                    <div class="section-header">
+                        <h2>Activity Log</h2>
+                        <p>Track changes and events</p>
+                    </div>
+                    <div id="adminActivityList"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                            </svg>
+                        </div>
+                        <span>AeroQuest Airlines</span>
+                    </div>
+                    <p>Your trusted partner for safe, comfortable, and reliable air travel to destinations worldwide.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+                        <li><a href="booking-hub.html">Book Flight</a></li>
+                        <li><a href="#" onclick="navigateTo('manage')">Manage Booking</a></li>
+                        <li><a href="#" onclick="navigateTo('destinations')">Destinations</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>AeroQuest Building, Airport Road, Lusaka, Zambia</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+260 123 456 789</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@aeroquest.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AeroQuest Airlines. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+            <div id="modalActions"></div>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            var saved = localStorage.getItem('theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = saved || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+            window.toggleTheme = function(){
+                var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', current);
+                localStorage.setItem('theme', current);
+            };
+            var user = localStorage.getItem('skyWingsUser') || sessionStorage.getItem('skyWingsUser');
+            if (user) {
+                try {
+                    var u = JSON.parse(user);
+                    if (u.role === 'admin') {
+                        var adminBtn = document.getElementById('adminHeaderLink');
+                        if (adminBtn) adminBtn.style.display = 'inline-flex';
+                    }
+                    var loginLink = document.getElementById('loginLink');
+                    var logoutBtn = document.getElementById('logoutBtn');
+                    if (loginLink) loginLink.style.display = 'none';
+                    if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+                } catch(e) {}
+            }
+            document.addEventListener('DOMContentLoaded', function(){
+                var u = localStorage.getItem('skyWingsUser') || sessionStorage.getItem('skyWingsUser');
+                var shown = sessionStorage.getItem('welcomeShown');
+                if (!u && !shown && typeof showModal === 'function') {
+                    var body = '<div class="welcome-hero"><i class="fas fa-plane-departure welcome-plane"></i><div><span class="welcome-highlight">Fly Beyond</span></div></div><p>Welcome to AeroQuest Airlines. Experience comfortable flights, great deals, and world-class service. Please login or register to book your journey.</p>';
+                    var actions = '<a href="login.html" class="btn btn-primary">Login / Register</a><button class="btn btn-outline" onclick="dismissWelcome()">Continue</button>';
+                    showModal('Welcome', body, actions);
+                    var modalEl = document.getElementById('modal');
+                    if (modalEl) modalEl.classList.add('welcome');
+                }
+            });
+            window.goToBooking = function(){
+                var ustr = localStorage.getItem('skyWingsUser') || sessionStorage.getItem('skyWingsUser');
+                if (!ustr) { window.location.href = 'login.html'; return; }
+                window.location.href = 'booking-hub.html';
+            };
+            window.logout = function(){
+                localStorage.removeItem('skyWingsUser');
+                sessionStorage.removeItem('skyWingsUser');
+                window.location.href = 'index.html';
+            };
+            window.dismissWelcome = function(){
+                sessionStorage.setItem('welcomeShown', '1');
+                var modalEl = document.getElementById('modal');
+                if (modalEl) modalEl.classList.remove('welcome');
+                if (typeof closeModal === 'function') closeModal();
+            };
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
